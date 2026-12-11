@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HTTP_INTERCEPTORS, HttpClient, HttpClientModule } from '@angular/common/http';
+import { DemoBackendInterceptor } from './demo/demo-backend.interceptor';
 import { AppRoutingModule } from './app-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -82,6 +83,7 @@ import { AddEditDoctPatientComponent } from './docPatient/add-edit-doct-patient/
     AppRoutingModule,MatTabsModule, HttpClientModule,MatButtonModule,MatIconModule,MatInputModule,MatDatepickerModule,MatSelectModule,MdbCarouselModule,NgbModalModule ,MatDialogModule,MatNativeDateModule,BrowserAnimationsModule,ReactiveFormsModule,FormsModule,MatProgressSpinnerModule
   ],
   providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: DemoBackendInterceptor, multi: true },
 
     
   ],

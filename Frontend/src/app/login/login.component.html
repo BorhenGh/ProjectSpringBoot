@@ -1,4 +1,5 @@
 <form [formGroup]="loginForm" (ngSubmit)="login()">
+  <p *ngIf="demo" style="margin:16px 0 0;font-size:13px;opacity:.8">Démo : compte déjà rempli (admin@clinique-demo.tn / demo1234), cliquez sur Login.</p>
  
   
     <div style="

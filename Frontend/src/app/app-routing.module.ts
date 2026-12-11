@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { environment } from 'src/environments/environment';
 import { DoctorsComponent } from './doctors/doctors.component';
 import { DashbordComponent } from './dashbord/dashbord.component';
 import { InscriptionComponent } from './inscription/inscription.component';
@@ -26,7 +27,8 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  // demo build: hash URLs (#/route), so a static host needs no rewrites
+  imports: [RouterModule.forRoot(routes, { useHash: environment.demo })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }
